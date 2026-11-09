@@ -1,0 +1,3 @@
+/home/ipram/Creation/Practice/C++/lab2/build/CMakeFiles/lab2.dir
+/home/ipram/Creation/Practice/C++/lab2/build/CMakeFiles/edit_cache.dir
+/home/ipram/Creation/Practice/C++/lab2/build/CMakeFiles/rebuild_cache.dir

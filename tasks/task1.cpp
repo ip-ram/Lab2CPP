@@ -31,6 +31,11 @@ void Task1_3() {
     while (ss >> n) {
         vec.push_back(n);
     }
-    std::cout << "Second \\ first side of vector";
-    ReverseTwoSide(vec);
+    if (vec.size() % 2 == 0) {
+        std::cout << "Second | first side of vector: ";
+        ReverseTwoSide(vec);
+    } else {
+        std::cout << "There must be an even number of numbers.";
+    }
+    std::cout << std::endl;
 }
