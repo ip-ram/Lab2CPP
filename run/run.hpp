@@ -1,7 +1,7 @@
 #ifndef RUN_HPP
 #define RUN_HPP
 
-#include "commands.cpp"
+#include "commands.hpp"
 #include <vector>
 
 class RunCommands {

@@ -73,3 +73,12 @@ Result<std::vector<T>, std::string> split_to_whitespace(std::string string, int 
     Result<std::vector<T>, std::string> status(elements);
     return  status;
 }
+
+// Explicit template instantiations for the types used by the tasks.
+template struct Result<std::vector<int>, std::string>;
+template struct Result<std::vector<std::string>, std::string>;
+
+template Result<std::vector<int>, std::string> split_to_whitespace<int>(std::string);
+template Result<std::vector<int>, std::string> split_to_whitespace<int>(std::string, int);
+template Result<std::vector<std::string>, std::string> split_to_whitespace<std::string>(std::string);
+template Result<std::vector<std::string>, std::string> split_to_whitespace<std::string>(std::string, int);
