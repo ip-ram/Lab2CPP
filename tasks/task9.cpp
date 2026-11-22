@@ -1,58 +1,43 @@
 #include "methods.hpp"
+#include "../ilib/mod.hpp"
+
 
 #include <algorithm>
-#include <vector>
-#include <string>
 #include <iostream>
-#include <sstream>
 #include <limits>
+#include <vector>
 
-std::vector<std::vector<int>> СountVectorsContainingElements(std::vector<int> collection, std::vector<std::vector<int>> vectors) {
-    std::vector<std::vector<int>> result;
-    sort(collection.begin(), collection.end());
-    for (auto i = vectors.begin(); i != vectors.end(); i++) {
-        sort(i->begin(), i->end());
-
-        i->erase(std::unique(i->begin(), i->end()), i->end());
-
-        std::includes(i->begin(), i->end(), collection.begin(), collection.end())? result.push_back(*i) : void();
+std::vector<std::vector<int>> CountVectorsContainingElements(
+    std::vector<int> collection, std::vector<std::vector<int>> vectors) {
+  std::vector<std::vector<int>> result;
+  std::sort(collection.begin(), collection.end());
+  for (auto it = vectors.begin(); it != vectors.end(); ++it) {
+    std::sort(it->begin(), it->end());
+    it->erase(std::unique(it->begin(), it->end()), it->end());
+    if (std::includes(it->begin(), it->end(), collection.begin(), collection.end())) {
+      result.push_back(*it);
     }
-    return result;
+  }
+  return result;
 }
 
+
 void Task9_1() {
-    std::vector<int> vec;
-    std::string s;
-    int number_vectors = 0;
+  std::string input;
+  std::cout << "Enter the example vectors numbers: ";
+  std::getline(std::cin, input);
+  auto collection = split_to_whitespace<int>(input).Unwrap();
 
-    std::cout << "Enter the example vecxtors number: ";
-    std::getline(std::cin, s);
-    std::stringstream ss(s);
+  std::cout << "Enter the count of vectors: ";
+  std::getline(std::cin, input);
+  int number_vectors = split_to_whitespace<int>(input, 1).Unwrap().at(0);
+  std::vector<std::vector<int>> vectors(number_vectors);
 
-    int n;
-    while (ss >> n) {
-        vec.push_back(n);
-    }
-
-    std::cout << "Enter the count of vectors: ";
-    std::cin >> number_vectors;
-    std::vector<std::vector<int>> vectors(number_vectors);
-
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-
-    int count = 1;
-    for (auto i = vectors.begin(); i != vectors.end(); i++, count++) {
-        std::cout << "Enter numbers of vector " << count << ": ";
-        std::getline(std::cin, s);
-        std::stringstream ss(s);
-
-        int n;
-        while (ss >> n) {
-            i->push_back(n);
-        }
-    }
-    auto result = СountVectorsContainingElements(vec, vectors);
-
-    std::cout << "Count of include in example array: " << result.size();
-    std::cout << std::endl;
+  for (auto it = vectors.begin(); it != vectors.end(); ++it) {
+    std::cout << "Enter numbers of vector " << (it - vectors.begin() + 1) << ": ";
+    std::getline(std::cin, input);
+    *it = split_to_whitespace<int>(input).Unwrap();
+  }
+  auto result = CountVectorsContainingElements(collection, vectors);
+  std::cout << "Count of include in example array: " << result.size() << std::endl;
 }

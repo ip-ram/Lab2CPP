@@ -20,11 +20,6 @@ Result<OK, ERROR>::Result(ERROR err):
 error_(std::move(err))
 {}
 
-// template <typename OK, typename ERROR>
-// Result<OK, ERROR>::~Result() {
-//     delete [] ok_, error_;
-// }
-
 template <typename OK, typename ERROR>
 OK Result<OK, ERROR>::Unwrap() {
     if (error_.has_value()) {
@@ -32,21 +27,6 @@ OK Result<OK, ERROR>::Unwrap() {
     }
     return ok_.value();
 }
-
-// template <typename T>
-// std::string readline() {
-//     T element;
-//     std::string elements;
-//
-//     elements.clear();
-//     std::cin.clear();
-//     std::get(element);
-//     while (element != '\n' && element != '\r') {
-//         elements.push_back(element);
-//         std::get(element);
-//     }
-//     return elements;
-// }
 
 template <typename T>
 Result<std::vector<T>, std::string> split_to_whitespace(std::string string) {

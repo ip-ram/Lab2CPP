@@ -18,7 +18,6 @@ struct Result {
         OK Unwrap();
 };
 
-
 template <typename T>
 Result<std::vector<T>, std::string> split_to_whitespace(std::string string);
 

@@ -1,3 +1,6 @@
+#ifndef COMMAND_HPP
+#define COMMAND_HPP
+
 #include <functional>
 #include <string>
 
@@ -24,3 +27,5 @@ class Command {
         //Get Task number
         double get_task_number();
 };
+
+#endif

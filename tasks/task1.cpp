@@ -1,41 +1,31 @@
 #include "methods.hpp"
+#include "../ilib/mod.hpp"
 
-#include <string>
 #include <iostream>
-#include <sstream>
+#include <vector>
 
 void ReverseTwoSide(std::vector<int> nums) {
-    int size = nums.size();
-
-    for (std::vector<int>::iterator second_side = nums.begin() += nums.size() / 2;
-        second_side < nums.end(); second_side++) {
-        std::cout << *second_side << " ";
-    }
-
-    std::cout << "| ";
-
-    for (std::vector<int>::iterator first_side = nums.begin();
-        first_side != nums.begin() + nums.size() / 2; first_side++) {
-        std::cout << *first_side << " ";
-    }
+  const auto middle = nums.begin() + nums.size() / 2;
+  for (auto it = middle; it != nums.end(); ++it) {
+    std::cout << *it << " ";
+  }
+  std::cout << "| ";
+  for (auto it = nums.begin(); it != middle; ++it) {
+    std::cout << *it << " ";
+  }
 }
 
 void Task1_3() {
-    std::vector<int> vec;
-    std::string s;
+  std::string input;
+  std::cout << "Enter the numbers in array: ";
+  std::getline(std::cin, input);
+  auto result = split_to_whitespace<int>(input).Unwrap();
 
-    std::cout << "Enter the numbers in array: ";
-    std::getline(std::cin, s);
-    std::stringstream ss(s);
-    int n;
-    while (ss >> n) {
-        vec.push_back(n);
-    }
-    if (vec.size() % 2 == 0) {
-        std::cout << "Second | first side of vector: ";
-        ReverseTwoSide(vec);
-    } else {
-        std::cout << "There must be an even number of numbers.";
-    }
-    std::cout << std::endl;
+  if (result.size() % 2 == 0) {
+    std::cout << "Second | first side of vector: ";
+    ReverseTwoSide(result);
+  } else {
+    std::cout << "There must be an even number of numbers.";
+  }
+  std::cout << std::endl;
 }

@@ -1,42 +1,32 @@
 #include "methods.hpp"
+#include "../ilib/mod.hpp"
+
 
 #include <algorithm>
 #include <iostream>
-#include <sstream>
-#include <vector>
 #include <map>
+#include <vector>
 
-std::map<int, int> RepeatedElementInVector(std::vector<int> vec) {
-    std::map<int, int> new_map;
-
-    std::sort(vec.begin(), vec.end());
-    int count = 0;
-    for (auto i = vec.begin(); i != vec.end(); i++) {
-        if (new_map.find(*i) == new_map.end()) {
-            count = std::count(vec.begin(), vec.end(), *i);
-            new_map[*i] = count;
-        }
+std::map<int, int> RepeatedElementInVector(std::vector<int> values) {
+  std::map<int, int> new_map;
+  std::sort(values.begin(), values.end());
+  for (auto it = values.begin(); it != values.end(); ++it) {
+    if (new_map.find(*it) == new_map.end()) {
+      new_map[*it] = std::count(values.begin(), values.end(), *it);
     }
-    return new_map;
+  }
+  return new_map;
 }
 
+
 void Task10_1() {
-    std::vector<int> vec;
-    std::string s;
-
-    std::cout << "Enter vector numvers: ";
-    std::getline(std::cin, s);
-    std::stringstream ss(s);
-
-    int n;
-    while(ss >> n) {
-       vec.push_back(n);
-    }
-
-    auto new_map = RepeatedElementInVector(vec);
-    std::cout << "[Number]: number of repetion: " << std::endl;
-
-    for (auto i = new_map.begin(); i != new_map.end(); i++) {
-        std::cout << "[" <<i->first << "]: " << i->second << std::endl;
-    }
+  std::string input;
+  std::cout << "Enter vector numbers: ";
+  std::getline(std::cin, input);
+  auto values = split_to_whitespace<int>(input).Unwrap();
+  auto new_map = RepeatedElementInVector(values);
+  std::cout << "[Number]: number of repetition: " << std::endl;
+  for (auto it = new_map.begin(); it != new_map.end(); ++it) {
+    std::cout << "[" << it->first << "]: " << it->second << std::endl;
+  }
 }

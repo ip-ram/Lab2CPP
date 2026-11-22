@@ -1,50 +1,48 @@
 #include "methods.hpp"
+#include "../ilib/mod.hpp"
 
-#include <iostream>
-#include <string>
-#include <sstream>
+
 #include <deque>
+#include <iostream>
+#include <iterator>
 #include <list>
+#include <string>
+#include <vector>
 #include <numeric>
 
 static
-std::string cmp (std::string a, std::string b) {
-    std::string new_str;
-    new_str.push_back(*b.begin());
-    new_str.push_back(*a.rbegin());
-    return new_str;
+std::string cmp(const std::string& a, const std::string& b) {
+  std::string new_string;
+  if (!b.empty() && !a.empty()) {
+    new_string.push_back(b.front());
+    new_string.push_back(a.back());
+  }
+  return new_string;
 }
+
 
 std::deque<std::string> SplitFirstleftSecondRught(std::list<std::string> lst) {
-    if (lst.size() <= 0) {
-        std::deque<std::string> deq(0);
-        return deq;
-    }
-    std::deque<std::string> deq(lst.size());
-    std::adjacent_difference(lst.begin(), lst.end(), deq.begin(), cmp);
-    deq.pop_front();
-    return deq;
+  if (lst.empty()) {
+    return {};
+  }
+  std::deque<std::string> deq(lst.size());
+  std::adjacent_difference(lst.begin(), lst.end(), deq.begin(), cmp);
+  deq.pop_front();
+  return deq;
 }
 
+
 void Task8_2() {
-    std::list<std::string> lst;
-    std::string s;
+  std::string input;
+  std::cout << "Enter words in list: ";
+  std::getline(std::cin, input);
+  auto words = split_to_whitespace<std::string>(input).Unwrap();
+  std::list<std::string> lst(words.begin(), words.end());
+  auto deq = SplitFirstleftSecondRught(lst);
 
-    std::cout << "Enter words in list: ";
-    std::getline(std::cin, s);
-    std::stringstream ss(s);
-
-    std::string word;
-    while (ss >> word){
-        lst.push_back(word);
-    }
-
-    auto deq = SplitFirstleftSecondRught(lst);
-
-    std::cout << "The new deque is: ";
-
-    for (auto i = deq.begin(); i != deq.end(); i++) {
-        std::cout << *i << " ";
-    }
-    std::cout << std::endl;
+  std::cout << "The new deque is: ";
+  for (auto it = deq.begin(); it != deq.end(); ++it) {
+    std::cout << *it << " ";
+  }
+  std::cout << std::endl;
 }

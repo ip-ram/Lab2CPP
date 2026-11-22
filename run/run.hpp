@@ -1,3 +1,6 @@
+#ifndef RUN_HPP
+#define RUN_HPP
+
 #include "commands.cpp"
 #include <vector>
 
@@ -19,3 +22,5 @@ class RunCommands {
         //User-friendly output
         int run();
 };
+
+#endif

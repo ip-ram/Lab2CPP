@@ -1,46 +1,38 @@
 #include "methods.hpp"
+#include "../ilib/mod.hpp"
 
-#include <iterator>
-#include <sstream>
 #include <iostream>
-#include <string>
 #include <list>
+#include <vector>
 
 void ShakeList(std::list<int>& nums) {
-    std::list<int> new_list;
-    std::list<int>::reverse_iterator r;
-    std::list<int>::iterator i;
-    std::list<int>::iterator stop_pointer = nums.begin();
-    advance(stop_pointer, nums.size()/2);
-    for (i = nums.begin(), r = nums.rbegin(); i != stop_pointer; i++, r++) {
-        new_list.push_back(*r);
-        new_list.push_back(*i);
-    }
-    nums = new_list;
+  std::list<int> new_list;
+  auto stop_pointer = nums.begin();
+  std::advance(stop_pointer, nums.size() / 2);
+  auto reverse_it = nums.rbegin();
+  for (auto it = nums.begin(); it != stop_pointer; ++it, ++reverse_it) {
+    new_list.push_back(*reverse_it);
+    new_list.push_back(*it);
+  }
+  nums = new_list;
 }
 
+
 void Task3_10() {
-    std::list<int> lst;
-    std::string s;
+  std::string input;
+  std::cout << "Enter numbers in list: ";
+  std::getline(std::cin, input);
+  auto values = split_to_whitespace<int>(input).Unwrap();
+  std::list<int> lst(values.begin(), values.end());
 
-    std::cout << "Enter numbers in list: ";
-    std::getline(std::cin, s);
-    std::stringstream ss(s);
-
-    int n;
-    while(ss >> n) {
-        lst.push_back(n);
+  if (lst.size() % 2 == 0) {
+    ShakeList(lst);
+    std::cout << "The new shaked list is: ";
+    for (auto it = lst.begin(); it != lst.end(); ++it) {
+      std::cout << *it << " ";
     }
-    if (lst.size() % 2 == 0) {
-        ShakeList(lst);
-
-            std::cout << "The new shaked list is: ";
-            for (std::list<int>::iterator i = lst.begin(); i != lst.end(); i++) {
-                std::cout << *i << " ";
-            }
-    } else {
-        std::cout << "There must be an even number of numbers.";
-    }
-
-    std::cout << std::endl;
+  } else {
+    std::cout << "There must be an even number of numbers.";
+  }
+  std::cout << std::endl;
 }

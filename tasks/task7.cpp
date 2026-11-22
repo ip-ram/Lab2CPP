@@ -1,45 +1,38 @@
 #include "methods.hpp"
+#include "../ilib/mod.hpp"
 
+
+#include <algorithm>
+#include <deque>
 #include <iostream>
 #include <string>
-#include <sstream>
-#include <deque>
-#include <algorithm>
+#include <vector>
 
 static
-bool cmp(std::string a, std::string b) {
-    if (a.size() == b.size()) {
-        for (auto ai = a.begin(), bi = b.begin(); ai != a.end(); ai++, bi++) {
-            if (*ai > *bi) {
-                return false;
-            }
-        }
-        return true;
-    } else {return a.size() > b.size();}
+bool cmp(const std::string& a, const std::string& b) {
+  if (a.size() != b.size()) {
+    return a.size() > b.size();
+  }
+  return a <= b;
 }
+
 
 void SortDeque(std::deque<std::string>& deq) {
-    std::sort(deq.begin(), deq.end(), cmp);
+  std::sort(deq.begin(), deq.end(), cmp);
 }
 
+
 void Task7_11() {
-    std::deque<std::string> deq;
-    std::string s;
+  std::string input;
+  std::cout << "Enter strings in deque: ";
+  std::getline(std::cin, input);
+  auto words = split_to_whitespace<std::string>(input).Unwrap();
+  std::deque<std::string> deq(words.begin(), words.end());
 
-    std::cout << "Enter strings in deque: ";
-    std::getline(std::cin, s);
-    std::stringstream ss(s);
-
-    std::string word;
-    while (ss >> word) {
-        deq.push_back(word);
-    }
-
-    SortDeque(deq);
-    std::cout << "The sorted deque is: ";
-    for (auto i = deq.begin(); i != deq.end(); i++) {
-        std::cout << *i << " ";
-    }
-std::cout << std::endl;
-
+  SortDeque(deq);
+  std::cout << "The sorted deque is: ";
+  for (auto it = deq.begin(); it != deq.end(); ++it) {
+    std::cout << *it << " ";
+  }
+  std::cout << std::endl;
 }

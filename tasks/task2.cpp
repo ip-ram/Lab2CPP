@@ -1,37 +1,33 @@
 #include "methods.hpp"
+#include "../ilib/mod.hpp"
 
-#include <iterator>
-#include <sstream>
+
 #include <iostream>
-#include <string>
 #include <list>
+#include <vector>
 
 void AddThirdPart(std::list<int>& nums) {
-    std::list<int>::reverse_iterator third_part_end = nums.rbegin();
-    advance(third_part_end, nums.size() - (nums.size() / 3));
-    nums.insert(nums.end(), third_part_end,nums.rend());
+  auto third_part_end = nums.rbegin();
+  std::advance(third_part_end, nums.size() - nums.size() / 3);
+  nums.insert(nums.end(), third_part_end, nums.rend());
 }
 
+
 void Task2_3() {
-    std::list<int> lst;
-    std::string s;
+  std::string input;
+  std::cout << "Enter the numbers in list: ";
+  std::getline(std::cin, input);
+  auto values = split_to_whitespace<int>(input).Unwrap();
+  std::list<int> lst(values.begin(), values.end());
 
-    std::cout << "Enter the numbers in list: ";
-    std::getline(std::cin, s);
-    std::stringstream ss(s);
-    int n;
-    while (ss >> n) {
-        lst.push_back(n);
+  if (lst.size() % 3 == 0) {
+    AddThirdPart(lst);
+    std::cout << "The new list is: ";
+    for (auto it = lst.begin(); it != lst.end(); ++it) {
+      std::cout << *it << " ";
     }
-    if (lst.size() % 3 == 0) {
-        AddThirdPart(lst);
-            std::cout << "The new list is: ";
-            for (std::list<int>::iterator result = lst.begin(); result != lst.end(); result++) {
-                std::cout << *result << " ";
-            }
-    } else {
-        std::cout << "The number of numbers is not divisible by 3.";
-    }
-
-    std::cout << std::endl;
+  } else {
+    std::cout << "The number of numbers is not divisible by 3.";
+  }
+  std::cout << std::endl;
 }
