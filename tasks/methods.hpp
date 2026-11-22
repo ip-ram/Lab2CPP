@@ -2,6 +2,7 @@
 #include <list>
 #include <string>
 #include <deque>
+#include <map>
 
 //task 1
 void ReverseTwoSide(std::vector<int> nums);
@@ -36,3 +37,9 @@ std::deque<std::string> SplitFirstleftSecondRught(std::list<std::string> lst);
 void Task8_2();
 
 //task 9
+std::vector<std::vector<int>> СountVectorsContainingElements(std::vector<int> collection, std::vector<std::vector<int>> vectors);
+void Task9_1();
+
+//task 10
+std::map<int, int> RepeatedElementInVector(std::vector<int> vec);
+void Task10_1();

@@ -13,8 +13,8 @@ void run() {
         new Command(Task6_1, "Fill the first 5 and the last 5 elements of two vectors", 6.1),
         new Command(Task7_11, "Sort words by length descending, then alphabetically", 7.11),
         new Command(Task8_2, "Build a deque of words from pairs of neighbor words of a list", 8.2),
-        // new Command(Task9_1, "Count vectors which contain all elements of the vector V0"),
-        // new Command(Task10_1, "Count repeats of each number in a vector"),
+        new Command(Task9_1, "Count vectors which contain all elements of the vector V0", 9.1),
+        new Command(Task10_1, "Count repeats of each number in a vector", 10.1),
     };
 
     RunCommands lab = RunCommands(commands_vec);

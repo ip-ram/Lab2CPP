@@ -43,6 +43,3 @@ void Task7_11() {
 std::cout << std::endl;
 
 }
-
-// aaaa
-// aaab
